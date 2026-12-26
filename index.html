@@ -60,13 +60,13 @@ header{display:flex;align-items:center;gap:14px;margin-bottom:18px}header svg{fl
 #msg:empty{display:none}#swap[hidden]+*{grid-column:1/-1}#msg{margin:0 0 14px;font-weight:600}
 </style>
 <style>
-.lay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px}
-.lay button{flex-direction:column;gap:6px;padding:10px 6px;font-size:15px;background:var(--card)}
+.lay{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 0 20px}
+.lay button{flex-direction:column;gap:6px;padding:10px 3px;font-size:13px;background:var(--card)}
 .lay svg{display:block;width:100%;max-width:104px}
 .pa{fill:#fff;stroke:#0e2a38;stroke-width:1.5}.sk{fill:#93cdec}.su{fill:#ffd23f}.hi{fill:#1c4a5e}
 </style>
-<select id="lay" hidden><option value="2">2</option><option value="M">M</option><option value="P">P</option><option value="B">B</option></select>
-<div class="lay" role="group" aria-label="Indeling"><button type="button" id="lay2" data-v="2"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="9" y="9" width="34" height="54" rx="2"/><rect class="sk" x="12.5" y="14" width="27" height="36"/><circle class="su" cx="31.9" cy="24.1" r="3.0"/><path class="hi" d="M12.5 50l8.6 -16.2 5.9 8.6 4.3 -5.8 8.1 13.3z"/><rect class="pa" x="49" y="9" width="34" height="54" rx="2"/><rect class="sk" x="52.5" y="14" width="27" height="36"/><circle class="su" cx="71.9" cy="24.1" r="3.0"/><path class="hi" d="M52.5 50l8.6 -16.2 5.9 8.6 4.3 -5.8 8.1 13.3z"/></svg>2 foto’s</button><button type="button" id="layM" data-v="M"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="4" y="10" width="28" height="51"/><rect class="sk" x="6.5" y="13" width="23" height="37"/><circle class="su" cx="23.1" cy="22.2" r="2.4"/><path class="hi" d="M6.5 50l7.4 -15.5 5.1 8.1 3.7 -5.2 6.9 12.6z"/><rect class="pa" x="32" y="10" width="28" height="51"/><rect class="sk" x="34.5" y="13" width="23" height="37"/><circle class="su" cx="51.1" cy="22.2" r="2.4"/><path class="hi" d="M34.5 50l7.4 -15.5 5.1 8.1 3.7 -5.2 6.9 12.6z"/><rect class="pa" x="60" y="10" width="28" height="51"/><rect class="sk" x="62.5" y="13" width="23" height="37"/><circle class="su" cx="79.1" cy="22.2" r="2.4"/><path class="hi" d="M62.5 50l7.4 -15.5 5.1 8.1 3.7 -5.2 6.9 12.6z"/></svg>3 mini’s</button><button type="button" id="layP" data-v="P"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="24" y="3" width="44" height="66" rx="2"/><rect class="sk" x="28" y="8.5" width="36" height="46"/><circle class="su" cx="53.9" cy="21.4" r="4.0"/><path class="hi" d="M28 54.5l11.5 -20.7 7.9 11.0 5.8 -7.4 10.8 17.0z"/></svg>Staand</button><button type="button" id="layB" data-v="B"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="6" y="8" width="80" height="56" rx="2"/><rect class="sk" x="11" y="12" width="70" height="42"/><circle class="su" cx="61.4" cy="23.8" r="4.6"/><path class="hi" d="M11 54l22.4 -18.9 15.4 10.1 11.2 -6.7 21.0 15.5z"/></svg>Liggend</button></div>
+<select id="lay" hidden><option value="2">2</option><option value="M">M</option><option value="S">S</option><option value="P">P</option><option value="B">B</option></select>
+<div class="lay" role="group" aria-label="Indeling"><button type="button" id="lay2" data-v="2"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="9" y="9" width="34" height="54" rx="2"/><rect class="sk" x="12.5" y="14" width="27" height="36"/><circle class="su" cx="31.9" cy="24.1" r="3.0"/><path class="hi" d="M12.5 50l8.6 -16.2 5.9 8.6 4.3 -5.8 8.1 13.3z"/><rect class="pa" x="49" y="9" width="34" height="54" rx="2"/><rect class="sk" x="52.5" y="14" width="27" height="36"/><circle class="su" cx="71.9" cy="24.1" r="3.0"/><path class="hi" d="M52.5 50l8.6 -16.2 5.9 8.6 4.3 -5.8 8.1 13.3z"/></svg>2 foto’s</button><button type="button" id="layM" data-v="M"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="4" y="10" width="28" height="51"/><rect class="sk" x="6.5" y="13" width="23" height="37"/><circle class="su" cx="23.1" cy="22.2" r="2.4"/><path class="hi" d="M6.5 50l7.4 -15.5 5.1 8.1 3.7 -5.2 6.9 12.6z"/><rect class="pa" x="32" y="10" width="28" height="51"/><rect class="sk" x="34.5" y="13" width="23" height="37"/><circle class="su" cx="51.1" cy="22.2" r="2.4"/><path class="hi" d="M34.5 50l7.4 -15.5 5.1 8.1 3.7 -5.2 6.9 12.6z"/><rect class="pa" x="60" y="10" width="28" height="51"/><rect class="sk" x="62.5" y="13" width="23" height="37"/><circle class="su" cx="79.1" cy="22.2" r="2.4"/><path class="hi" d="M62.5 50l7.4 -15.5 5.1 8.1 3.7 -5.2 6.9 12.6z"/></svg>3 mini’s</button><button type="button" id="layS" data-v="S"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="2" y="6" width="22" height="60"/><rect class="sk" x="4.5" y="9.5" width="17" height="13"/><path class="hi" d="M4.5 22.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="4.5" y="25.5" width="17" height="13"/><path class="hi" d="M4.5 38.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="4.5" y="41.5" width="17" height="13"/><path class="hi" d="M4.5 54.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="pa" x="24" y="6" width="22" height="60"/><rect class="sk" x="26.5" y="9.5" width="17" height="13"/><path class="hi" d="M26.5 22.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="26.5" y="25.5" width="17" height="13"/><path class="hi" d="M26.5 38.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="26.5" y="41.5" width="17" height="13"/><path class="hi" d="M26.5 54.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="pa" x="46" y="6" width="22" height="60"/><rect class="sk" x="48.5" y="9.5" width="17" height="13"/><path class="hi" d="M48.5 22.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="48.5" y="25.5" width="17" height="13"/><path class="hi" d="M48.5 38.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="48.5" y="41.5" width="17" height="13"/><path class="hi" d="M48.5 54.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="pa" x="68" y="6" width="22" height="60"/><rect class="sk" x="70.5" y="9.5" width="17" height="13"/><path class="hi" d="M70.5 22.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="70.5" y="25.5" width="17" height="13"/><path class="hi" d="M70.5 38.5l5.5 -7 4 4 2.5 -3 5 6z"/><rect class="sk" x="70.5" y="41.5" width="17" height="13"/><path class="hi" d="M70.5 54.5l5.5 -7 4 4 2.5 -3 5 6z"/></svg>Stroken</button><button type="button" id="layP" data-v="P"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="24" y="3" width="44" height="66" rx="2"/><rect class="sk" x="28" y="8.5" width="36" height="46"/><circle class="su" cx="53.9" cy="21.4" r="4.0"/><path class="hi" d="M28 54.5l11.5 -20.7 7.9 11.0 5.8 -7.4 10.8 17.0z"/></svg>Staand</button><button type="button" id="layB" data-v="B"><svg viewBox="0 0 92 72" aria-hidden="true"><rect class="pa" x="6" y="8" width="80" height="56" rx="2"/><rect class="sk" x="11" y="12" width="70" height="42"/><circle class="su" cx="61.4" cy="23.8" r="4.6"/><path class="hi" d="M11 54l22.4 -18.9 15.4 10.1 11.2 -6.7 21.0 15.5z"/></svg>Liggend</button></div>
 <canvas id="sheet" width="1748" height="1181" role="img" aria-label="Voorbeeld van het vel met twee polaroids"></canvas>
 <div class="acts"><button class="main" id="make" style="gap:10px;min-height:56px;flex-basis:100%"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>Klaar om te printen</button></div>
 <div class="tiles n2 quick" style="margin-bottom:14px"><button id="swap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span id="swapT">Wissel</span></button><button id="wipe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h13M4 14L14 4l6 6-9 9H8zM9 9l6 6"/></svg><span id="wipeT">Alles leeg</span></button></div>
@@ -84,7 +84,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 <div class="ctl">
 <div class="tabs" role="group" aria-label="Wat wil je aanpassen?"><button id="tab0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.3"/><path d="M4 17l5-6 4 5 2-2 4 4"/></svg><span id="tn0">Links</span></button><button id="tab1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.3"/><path d="M4 17l5-6 4 5 2-2 4 4"/></svg><span id="tn1">Rechts</span></button><button id="tab2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.3"/><path d="M4 17l5-6 4 5 2-2 4 4"/></svg><span id="tn2">Rechts</span></button><button id="tab3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L10 14M8 13c-3 0-4 2-4 6 4 1 7 0 7-3z"/></svg>Stijl</button></div>
 <div id="panels"></div>
-<section class="style" id="sec3">
+<section class="style" id="secS">
 <h2>Stijl van het vel</h2>
 <div class="f" id="kader"><span>Kader</span><select hidden id="shape"><option value="mini">Groot</option><option value="sq">Vierkant</option></select></div>
 <div class="f"><span>Kleureffect</span><select hidden id="fx"><option value="none">Origineel</option><option value="retro">Retro, warm</option><option value="bw">Zwart-wit</option></select></div>
@@ -111,17 +111,18 @@ dialog::backdrop{background:#0008}dialog img{display:block;width:100%;border:1px
 const $=i=>document.getElementById(i),LONG=1748,SHORT=1181,MM=LONG/148,KEY='polaroid-v1';
 const cv=$('sheet'),styles=['shape','fx','paper','font','lay'];
 let W=LONG,H=SHORT;
-const one=()=>'PB'.includes($('lay').value),tiny=()=>$('lay').value==='M',count=()=>one()?1:tiny()?3:2,shown=()=>P.slice(0,count()),PW=()=>W/count();
+const one=()=>'PB'.includes($('lay').value),tiny=()=>$('lay').value==='M',strip=()=>$('lay').value==='S',count=()=>one()?1:strip()?12:tiny()?3:2,shown=()=>P.slice(0,count()),PW=()=>W/count();
+const fresh=()=>Array.from({length:12},blank);
 const blank=()=>({src:'',img:null,z:1,x:0,y:0,r:0,t:'',m:'fill',m1:'fill'});
-let P=[blank(),blank(),blank()],timer,downloads=null,blob=null;
-$('panels').innerHTML=['Linkerfoto','Rechterfoto','Derde foto'].map((n,i)=>`<section id="sec${i}"><h2 id="h${i}">${n}</h2><div class="tiles"><span class="pick main"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.3"/><path d="M4 17l5-6 4 5 2-2 4 4"/></svg><span id="pl${i}">Kies foto</span><input type="file" accept="image/*" id="file${i}" aria-label="${n} kiezen"></span><button id="rot${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Draai</button><button id="del${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Weg</button></div><div class="f"><span>Hoe past de foto?</span><select hidden id="mode${i}"><option value="fill">Vak vullen (bijsnijden)</option><option value="whole">Hele foto, rechtop</option><option value="side">Hele foto, gekanteld (groter)</option></select></div><div class="f"><label for="zoom${i}">Groter of kleiner</label><div class="zoom"><button id="less${i}" aria-label="Kleiner"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7.5 10h5"/></svg></button><input type="range" id="zoom${i}" min="1" max="4" step="0.01" value="1"><button id="more${i}" aria-label="Groter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7.5 10h5M10 7.5v5"/></svg></button></div></div><label class="f">Tekst eronder<input type="text" id="text${i}" maxlength="40" autocomplete="off"></label></section>`).join('');
+let P=fresh(),timer,downloads=null,blob=null;
+$('panels').innerHTML=Array.from({length:12},(_,i)=>`Foto ${i+1}`).map((n,i)=>`<section id="sec${i}"><h2 id="h${i}">${n}</h2><div class="tiles"><span class="pick main"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.3"/><path d="M4 17l5-6 4 5 2-2 4 4"/></svg><span id="pl${i}">Kies foto</span><input type="file" accept="image/*" id="file${i}" aria-label="${n} kiezen"></span><button id="rot${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Draai</button><button id="del${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Weg</button></div><div class="f"><span>Hoe past de foto?</span><select hidden id="mode${i}"><option value="fill">Vak vullen (bijsnijden)</option><option value="whole">Hele foto, rechtop</option><option value="side">Hele foto, gekanteld (groter)</option></select></div><div class="f"><label for="zoom${i}">Groter of kleiner</label><div class="zoom"><button id="less${i}" aria-label="Kleiner"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7.5 10h5"/></svg></button><input type="range" id="zoom${i}" min="1" max="4" step="0.01" value="1"><button id="more${i}" aria-label="Groter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7.5 10h5M10 7.5v5"/></svg></button></div></div><label class="f">Tekst eronder<input type="text" id="text${i}" maxlength="40" autocomplete="off"></label></section>`).join('');
 
 // Maten binnen één polaroid; bij 'side' ligt de polaroid een kwartslag gedraaid op het vel.
 // Twee foto's: elk half vel (74×100 mm) is een polaroid. Rand boven en opzij 5 mm, onder 15 mm.
 const duo=()=>!one(),square=()=>$('shape').value==='sq';
-const wide=p=>duo()&&land(p)&&p.m==='whole'; // liggende foto rechtop
-const md=p=>one()?p.m1:p.m;
-const turn=p=>(p.r+(duo()&&p.m==='side'?3:0))%4;
+const wide=p=>duo()&&!strip()&&land(p)&&p.m==='whole'; // liggende foto rechtop
+const md=p=>one()?p.m1:strip()&&p.m==='side'?'whole':p.m;
+const turn=p=>(p.r+(duo()&&!strip()&&p.m==='side'?3:0))%4;
 const land=p=>p.img&&(p.r%2?p.img.height>p.img.width:p.img.width>p.img.height);
 // Eén grote foto: het hele vel is de polaroid, venster 3:4 (staand) of 4:3 (liggend).
 const best=()=>'fill'; // het venster houdt altijd dezelfde maat
@@ -129,6 +130,8 @@ const hint=()=>{const p=P[0],l=$('lay').value;$('msg').textContent=one()&&p.img&
 const mm=(x,y,w,h)=>({x:x*MM,y:y*MM,w:w*MM,h:h*MM,pw:W,ph:H});
 const area=p=>{const l=$('lay').value;
   if(l==='P')return mm(5,5,90,125);if(l==='B')return mm(5,5,138,83);
+  // Fotostroken: vier stroken van 37×100 mm met elk drie foto's van 30×24 mm; geen snijafval.
+  if(strip()){const n=P.indexOf(p),c=Math.floor(n/3);return{x:(c*37+3.5)*MM,y:(5+n%3*27.5)*MM,w:30*MM,h:24*MM,pw:(c*74+37)*MM,ph:103*MM,low:84*MM}}
   // Mini: drie kaartjes van 49,3×90 mm naast elkaar; onderaan blijft 10 mm snijafval over.
   if(tiny())return{x:4*MM,y:5*MM,w:W/3-8*MM,h:(wide(p)?31:67)*MM,pw:W/3,ph:93*MM,low:72*MM};
   const h=square()?64:80;return{x:5*MM,y:5*MM,w:64*MM,h:(wide(p)?48:h)*MM,pw:W/2,ph:H,low:(5+h)*MM}};
@@ -142,8 +145,8 @@ const ART={
  fx:{none:['Gewoon',pic(12,2,40,56,16,7,32,36)],retro:['Warm',pic(12,2,40,56,16,7,32,36,{sk:'#f0c48a',hi:'#8a4b32',su:'#fff0c2'})],bw:['Zwart-wit',pic(12,2,40,56,16,7,32,36,{sk:'#c9c9c9',hi:'#4a4a4a',su:'#fff'})]},
  paper:{'#ffffff':['Wit',paperPic('#fff')],'#f8f1df':['Crème',paperPic('#f3e4bd')],'#1b1b1d':['Zwart',paperPic('#1b1b1d','#8a9aa3')],'#f9cfd6':['Roze',paperPic('#f7b3bf')],'#cfe6f3':['Blauw',paperPic('#a9d4ec')]},
  font:{'Caveat':['Pen',font('Caveat',36)],'Permanent Marker':['Stift',font('Permanent Marker',26)],'Special Elite':['Typen',font('Special Elite',26)]}};
-const lists=['mode0','mode1','mode2','shape','fx','paper','font'];
-lists.forEach(id=>{const e=$(id),art=ART[id.replace(/\d/,'')],ks=[...e.options].map(o=>o.value),d=document.createElement('div');
+const lists=[...P.map((_,i)=>'mode'+i),'shape','fx','paper','font'];
+lists.forEach(id=>{const e=$(id),art=ART[id.replace(/\d+/,'')],ks=[...e.options].map(o=>o.value),d=document.createElement('div');
   d.className='tiles n'+ks.length;d.id='t-'+id;d.setAttribute('role','group');d.setAttribute('aria-label',e.previousElementSibling.textContent);
   d.innerHTML=ks.map(k=>`<button type="button" data-v="${k}"><svg viewBox="0 0 64 60" aria-hidden="true">${art[k][1]}</svg>${art[k][0]}</button>`).join('');e.after(d);
   d.onclick=x=>{const b=x.target.closest('button');if(b&&e.value!==b.dataset.v){e.value=b.dataset.v;e.onchange({target:e})}}});
@@ -162,7 +165,7 @@ function paint(c,final){
   g.fillStyle=paper;g.fillRect(0,0,W,H);g.save();
   if(final){g.translate(W/2,H/2);g.scale(1/OVER,1/OVER);g.translate(-W/2,-H/2)}
   shown().forEach((p,i)=>{
-    const a=area(p),b=box(p,a);g.save();g.translate(i*PW(),0);
+    const a=area(p),b=box(p,a);g.save();g.translate(strip()?0:i*PW(),0);
     const cx=b.x+b.w/2,cy=b.y+b.h/2;
     g.save();g.beginPath();g.rect(b.x,b.y,b.w,b.h);g.clip();
     if(p.img){
@@ -176,13 +179,14 @@ function paint(c,final){
     }else if(!final){
       g.fillStyle=dark?'#3a3a3e':'#d8ecf8';g.fillRect(b.x,b.y,b.w,b.h);
       g.strokeStyle=g.fillStyle=dark?'#fff':'#0e2a38';g.lineWidth=12;g.lineCap='round';
-      g.beginPath();g.moveTo(cx-60,cy-40);g.lineTo(cx+60,cy-40);g.moveTo(cx,cy-100);g.lineTo(cx,cy+20);g.stroke();
-      g.font='600 60px Fredoka,Figtree,sans-serif';g.textAlign='center';g.fillText('Kies een foto',cx,cy+130);
+      const py=strip()?cy:cy-40;g.beginPath();g.moveTo(cx-60,py);g.lineTo(cx+60,py);g.moveTo(cx,py-60);g.lineTo(cx,py+60);g.stroke();
+      g.font='600 60px Fredoka,Figtree,sans-serif';g.textAlign='center';g.fillText(strip()?'':'Kies een foto',cx,cy+130);
     }
     g.restore();
     if(p.img){g.strokeStyle='#0000001f';g.lineWidth=2;g.strokeRect(b.x,b.y,b.w,b.h)}
-    if(p.t){
-      let s=$('font').value==='Caveat'?94:62;s*=one()?($('lay').value==='P'?1.35:.9):tiny()?.72:1;const base=.3*s,fam=`"${$('font').value}",cursive`,wt=$('font').value==='Caveat'?600:400;
+    if(!final&&strip()&&i===sel&&!style){g.strokeStyle='#ffd23f';g.lineWidth=12;g.strokeRect(b.x,b.y,b.w,b.h)}
+    if(p.t&&!(strip()&&i%3)){
+      let s=$('font').value==='Caveat'?94:62;s*=one()?($('lay').value==='P'?1.35:.9):tiny()?.72:strip()?.55:1;const base=.3*s,fam=`"${$('font').value}",cursive`,wt=$('font').value==='Caveat'?600:400;
       g.fillStyle=dark?'#fff':'#23252b';g.textAlign='center';g.textBaseline='alphabetic';
       do{g.font=`${wt} ${s}px ${fam}`;s-=3}while(s>24&&g.measureText(p.t).width>a.w);
       g.fillText(p.t,a.pw/2,((a.low||a.y+a.h)+a.ph-3*MM)/2+base);g.textBaseline='alphabetic';
@@ -193,31 +197,34 @@ function paint(c,final){
     g.strokeStyle=dark?'#b5b5b5':'#8a8a8a';g.lineWidth=3;g.beginPath();
     for(const x of[W/3,W*2/3]){g.moveTo(x,-9*MM);g.lineTo(x,90*MM)}
     g.moveTo(-9*MM,90*MM);g.lineTo(W+9*MM,90*MM);g.stroke()}
+  if(strip()){g.strokeStyle=dark?'#b5b5b5':'#8a8a8a';g.lineWidth=3;g.beginPath();for(const x of[37,74,111]){g.moveTo(x*MM,-9*MM);g.lineTo(x*MM,H+9*MM)}g.stroke()}
   g.restore();
   // Alleen een dunne kniplijn midden op het vel, bij twee foto's
-  if(!one()&&!tiny()){g.strokeStyle=dark?'#b5b5b5':'#8a8a8a';g.lineWidth=3;g.setLineDash([24,14]);g.beginPath();g.moveTo(W/2+.5,0);g.lineTo(W/2+.5,H);g.stroke();g.setLineDash([])}
+  if(count()===2){g.strokeStyle=dark?'#b5b5b5':'#8a8a8a';g.lineWidth=3;g.setLineDash([24,14]);g.beginPath();g.moveTo(W/2+.5,0);g.lineTo(W/2+.5,H);g.stroke();g.setLineDash([])}
 }
-let tab=0;
+let sel=0,style=false; // gekozen foto, of het tabblad Stijl
 const NAMES=[,['Foto'],['Links','Rechts'],['Links','Midden','Rechts']],HEADS={Foto:'Foto',Links:'Linkerfoto',Midden:'Middelste foto',Rechts:'Rechterfoto'};
-const tabs=()=>{const n=count();if(tab<3&&tab>=n)tab=0;document.querySelector('.tabs').classList.toggle('many',n===3);
-  [0,1,2,3].forEach(i=>{$('sec'+i).hidden=i!==tab;$('tab'+i).setAttribute('aria-pressed',i===tab);
-    if(i<3){$('tab'+i).hidden=i>=n;if(i<n){$('tn'+i).textContent=NAMES[n][i];$('h'+i).textContent=HEADS[NAMES[n][i]]}}})};
+const tabs=()=>{const n=count(),S=strip();if(sel>=n)sel=0;document.querySelector('.tabs').classList.toggle('many',n===3);
+  for(let i=0;i<12;i++){$('sec'+i).hidden=style||i!==sel;if(i<n)$('h'+i).textContent=S?`Strook ${Math.floor(i/3)+1}, foto ${i%3+1}`:HEADS[NAMES[n][i]];$('file'+i).multiple=S}
+  $('secS').hidden=!style;$('tab3').setAttribute('aria-pressed',style);
+  for(let i=0;i<3;i++){$('tab'+i).hidden=S?i>0:i>=n;$('tab'+i).setAttribute('aria-pressed',!style&&(S||i===sel));if(S?!i:i<n)$('tn'+i).textContent=S?'Foto '+(sel+1):NAMES[n][i]}};
 function draw(){tabs();
   document.querySelectorAll('.lay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('lay').value));
   const o=one(),port=$('lay').value==='P';W=port?SHORT:LONG;H=port?LONG:SHORT;
   if(cv.width!==W){cv.width=W;cv.height=H}cv.classList.toggle('port',port);
-  $('kader').hidden=o||tiny();
-  $('swapT').textContent=o?'Andere foto':'Wissel';$('swap').hidden=o&&!P[1].img;
-  document.querySelectorAll('option[value=side]').forEach(e=>e.hidden=e.disabled=o);
+  $('kader').hidden=count()!==2;
+  $('swapT').textContent=o?'Andere foto':strip()?'4× dezelfde':'Wissel';$('swap').hidden=o&&!P[1].img;
+  document.querySelectorAll('option[value=side]').forEach(e=>e.hidden=e.disabled=o||strip());
   document.querySelectorAll('option[value=whole]').forEach(e=>e.textContent=o?'Hele foto':'Hele foto, rechtop');
-  $('how').textContent=(downloads?'Tik op Bewaar of print':'Houd de afbeelding ingedrukt')+' en kies ‘Bewaar afbeelding’ of ‘Druk af’. Print op ansichtkaartformaat'+(o?'.':tiny()?'. Knip eerst de strook van 1 cm onderaan af en dan de drie kaartjes los.':' en knip het vel in het midden door.')+' De extra witte rand om het vel valt bij randloos printen weg.';
+  $('how').textContent=(downloads?'Tik op Bewaar of print':'Houd de afbeelding ingedrukt')+' en kies ‘Bewaar afbeelding’ of ‘Druk af’. Print op ansichtkaartformaat'+(o?'.':strip()?' en knip langs de drie lijnen: je hebt dan vier fotostroken.':tiny()?'. Knip eerst de strook van 1 cm onderaan af en dan de drie kaartjes los.':' en knip het vel in het midden door.')+' De extra witte rand om het vel valt bij randloos printen weg.';
   paint(cv,false);cv.classList.toggle('full',shown().every(p=>p.img));
-  P.forEach((p,i)=>{$('pl'+i).textContent=p.img?'Andere foto':'Kies foto';$('zoom'+i).value=p.z;$('mode'+i).value=md(p);$('mode'+i).disabled=$('zoom'+i).disabled=$('less'+i).disabled=$('more'+i).disabled=$('rot'+i).disabled=$('del'+i).disabled=!p.img;if($('text'+i).value!==p.t)$('text'+i).value=p.t});light()}
+  P.forEach((p,i)=>{$('pl'+i).textContent=p.img?'Andere foto':'Kies foto';$('zoom'+i).value=p.z;$('mode'+i).value=md(p);$('mode'+i).disabled=$('zoom'+i).disabled=$('less'+i).disabled=$('more'+i).disabled=$('rot'+i).disabled=$('del'+i).disabled=!p.img;if($('text'+i).value!==txt(i).t)$('text'+i).value=txt(i).t});light()}
 function store(){clearTimeout(timer);timer=0;try{localStorage.setItem(KEY,JSON.stringify({v:8,s:styles.map(k=>$(k).value)}))}catch(e){}}
 function keep(){clearTimeout(timer);timer=setTimeout(store,300)}
 addEventListener('pagehide',()=>{if(timer)store()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)store()});
 let old=null;
+const txt=i=>P[strip()?i-i%3:i]; // een strook heeft één tekst
 const change=()=>{old=null;$('wipeT').textContent='Alles leeg';draw();keep()};
 const load=src=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=src});
 
@@ -233,10 +240,14 @@ async function add(i,file){
   }catch(e){$('msg').textContent='Deze foto kon niet worden geopend. Probeer een JPEG- of PNG-bestand.'}
   URL.revokeObjectURL(u);
 }
-[0,1,2].forEach(i=>{
-  $('file'+i).onchange=e=>{add(i,e.target.files[0]);e.target.value=''};
+// Meer foto's tegelijk: de eerste komt in vak i, de rest in de volgende lege vakken
+async function fill(i,files){const n=count(),free=[i];for(let k=1;k<n;k++){const j=(i+k)%n;if(!P[j].img)free.push(j)}
+  for(const[k,f]of files.slice(0,free.length).entries())await add(free[k],f);
+  if(files.length>free.length)$('msg').textContent=`Er was plek voor ${free.length} foto’s; de rest is overgeslagen.`}
+P.forEach((_,i)=>{
+  $('file'+i).onchange=e=>{fill(i,[...e.target.files]);e.target.value=''};
   $('zoom'+i).oninput=e=>{const z=+e.target.value,p=P[i];p.x*=z/p.z;p.y*=z/p.z;p.z=z;change()};
-  $('text'+i).oninput=e=>{P[i].t=e.target.value;change()};
+  $('text'+i).oninput=e=>{txt(i).t=e.target.value;change()};
   $('mode'+i).onchange=e=>{Object.assign(P[i],{[one()?'m1':'m']:e.target.value,z:1,x:0,y:0});change()};
   $('rot'+i).onclick=()=>{const p=P[i];p.r=(p.r+1)%4;p.x=p.y=0;if(p.m!=='side')p.m=land(p)?'whole':'fill';change();hint()};
   $('del'+i).onclick=()=>{const was=[...P];P[i]={...blank(),t:P[i].t};change();old=was;$('wipeT').textContent='Zet terug'};
@@ -247,14 +258,18 @@ styles.forEach(k=>$(k).onchange=change);
 $('lay').onchange=()=>{P.forEach(p=>Object.assign(p,{m1:best(p),z:1,x:0,y:0}));change();hint()};
 document.querySelectorAll('.lay button').forEach(b=>b.onclick=()=>{if($('lay').value!==b.dataset.v){$('lay').value=b.dataset.v;$('lay').onchange()}});
 $('shape').onchange=()=>{P.forEach(p=>{p.x=p.y=0});lie();change()};
-$('wipe').onclick=()=>{const b=old;if(b){P=b;change();return}if(!P.some(p=>p.img||p.t))return;const was=P;P=[blank(),blank(),blank()];change();old=was;$('wipeT').textContent='Zet terug'};
-[0,1,2,3].forEach(i=>$('tab'+i).onclick=()=>{tab=i;tabs()});
-$('swap').onclick=()=>{if(tiny())P.push(P.shift());else[P[0],P[1]]=[P[1],P[0]];P.forEach(p=>p.m1=best(p));change();hint()};
+$('wipe').onclick=()=>{const b=old;if(b){P=b;change();return}if(!P.some(p=>p.img||p.t))return;const was=P;P=fresh();change();old=was;$('wipeT').textContent='Zet terug'};
+[0,1,2,3].forEach(i=>$('tab'+i).onclick=()=>{style=i===3;if(!style&&!strip())sel=i;tabs()});
+$('swap').onclick=()=>{if(strip()){const c=sel-sel%3,was=[...P];P=P.map((_,i)=>({...was[c+i%3]}));change();old=was;$('wipeT').textContent='Zet terug';return}
+  if(tiny())P.splice(2,0,P.shift());else[P[0],P[1]]=[P[1],P[0]];P.forEach(p=>p.m1=best(p));change();hint()};
 
 const pts=new Map();let act=-1,moved=false,dist=0;
 const at=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
 const gap=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
-cv.onpointerdown=e=>{const a=at(e);if(!pts.size){act=Math.max(0,Math.min(count()-1,Math.floor(a.x/PW())));tab=act;tabs();moved=false}pts.set(e.pointerId,a);if(P[act].img)cv.setPointerCapture(e.pointerId);if(pts.size===2)dist=gap()};
+const lim=(v,n)=>Math.max(0,Math.min(n-1,Math.floor(v)));
+const hit=a=>strip()?lim(a.x/(37*MM),4)*3+lim((a.y/MM-3.25)/27.5,3):lim(a.x/PW(),count());
+cv.addEventListener('touchstart',e=>{if(P[hit(at(e.touches[0]))].img)e.preventDefault()},{passive:false}); // foto slepen zonder dat de pagina meeschuift
+cv.onpointerdown=e=>{const a=at(e);if(!pts.size){act=hit(a);sel=act;style=false;if(strip())draw();else tabs();moved=false}pts.set(e.pointerId,a);if(P[act].img)cv.setPointerCapture(e.pointerId);if(pts.size===2)dist=gap()};
 cv.onpointermove=e=>{
   if(!pts.has(e.pointerId))return;const a=at(e),o=pts.get(e.pointerId),p=P[act];
   if(!moved&&Math.hypot(a.x-o.x,a.y-o.y)<14)return;moved=true;pts.set(e.pointerId,a);if(!p.img)return;
@@ -264,7 +279,7 @@ cv.onpointermove=e=>{
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId)};
 cv.onclick=()=>{if(!moved&&act>=0&&!P[act].img)$('file'+act).click()};
 cv.ondragover=e=>e.preventDefault();
-cv.ondrop=e=>{e.preventDefault();const n=count(),i=Math.min(n-1,Math.floor(at(e).x/PW()));[...e.dataTransfer.files].slice(0,n).forEach((f,k)=>add((i+k)%n,f))};
+cv.ondrop=e=>{e.preventDefault();fill(hit(at(e)),[...e.dataTransfer.files])};
 
 $('make').onclick=()=>{
   if(!shown().some(p=>p.img)){$('msg').textContent='Kies eerst minstens één foto.';return}
