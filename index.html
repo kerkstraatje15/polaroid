@@ -86,11 +86,10 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 <div id="panels"></div>
 <section class="style" id="sec2">
 <h2>Stijl van het vel</h2>
-<div class="f" id="kader"><span>Kader</span><select hidden id="shape"><option value="mini">Mini-kader, groot (59×94 mm)</option><option value="real">Mini-kader, echt formaat (54×86 mm)</option><option value="sq">Vierkant, half vel</option><option value="tall">Staand, half vel</option></select></div>
+<div class="f" id="kader"><span>Kader</span><select hidden id="shape"><option value="mini">Groot</option><option value="sq">Vierkant</option></select></div>
 <div class="f"><span>Kleureffect</span><select hidden id="fx"><option value="none">Origineel</option><option value="retro">Retro, warm</option><option value="bw">Zwart-wit</option></select></div>
 <div class="f"><span>Rand</span><select hidden id="paper"><option value="#ffffff">Wit</option><option value="#f8f1df">Crème</option><option value="#1b1b1d">Zwart</option><option value="#f9cfd6">Roze</option><option value="#cfe6f3">Lichtblauw</option></select></div>
 <div class="f"><span>Lettertype</span><select hidden id="font"><option value="Caveat">Handschrift</option><option value="Permanent Marker">Viltstift</option><option value="Special Elite">Typemachine</option></select></div>
-<div class="f" id="knip"><span>Kniplijnen</span><select hidden id="cut"><option value="1">Aan</option><option value="0">Uit</option></select></div>
 </section>
 </div>
 
@@ -101,7 +100,7 @@ dialog::backdrop{background:#0008}dialog img{display:block;width:100%;border:1px
 <dialog id="out" aria-labelledby="ot">
 <h2 id="ot">Je vel is klaar</h2>
 <img id="res" alt="Printklaar vel met twee polaroids">
-<p id="how">Houd de afbeelding ingedrukt en kies ‘Zet in Foto’s’. Print daarna op ansichtkaartformaat en knip langs de lijnen.</p>
+<p id="how">Houd de afbeelding ingedrukt en kies ‘Zet in Foto’s’. Print daarna op ansichtkaartformaat en knip het vel in het midden door.</p>
 <div class="row"><button class="main" id="save" hidden style="gap:8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Bewaar of print</button><button id="close" style="gap:8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>Terug</button></div>
 <p id="omsg" role="status" style="margin:10px 0 0"></p>
 </dialog>
@@ -110,7 +109,7 @@ dialog::backdrop{background:#0008}dialog img{display:block;width:100%;border:1px
 <script>
 {
 const $=i=>document.getElementById(i),LONG=1748,SHORT=1181,MM=LONG/148,KEY='polaroid-v1';
-const cv=$('sheet'),styles=['shape','fx','paper','font','cut','lay'];
+const cv=$('sheet'),styles=['shape','fx','paper','font','lay'];
 let W=LONG,H=SHORT;
 const one=()=>$('lay').value!=='2',shown=()=>one()?P.slice(0,1):P,PW=()=>one()?W:W/2;
 const blank=()=>({src:'',img:null,z:1,x:0,y:0,r:0,t:'',m:'fill',m1:'fill'});
@@ -118,41 +117,36 @@ let P=[blank(),blank()],timer,downloads=null,blob=null;
 $('panels').innerHTML=['Linkerfoto','Rechterfoto'].map((n,i)=>`<section id="sec${i}"><h2 id="h${i}">${n}</h2><div class="tiles"><span class="pick main"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="16" cy="9.5" r="1.3"/><path d="M4 17l5-6 4 5 2-2 4 4"/></svg><span id="pl${i}">Kies foto</span><input type="file" accept="image/*" id="file${i}" aria-label="${n} kiezen"></span><button id="rot${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Draai</button><button id="del${i}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Weg</button></div><div class="f"><span>Hoe past de foto?</span><select hidden id="mode${i}"><option value="fill">Vak vullen (bijsnijden)</option><option value="whole">Hele foto, rechtop</option><option value="side">Hele foto, gekanteld (groter)</option></select></div><div class="f"><label for="zoom${i}">Groter of kleiner</label><div class="zoom"><button id="less${i}" aria-label="Kleiner"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7.5 10h5"/></svg></button><input type="range" id="zoom${i}" min="1" max="4" step="0.01" value="1"><button id="more${i}" aria-label="Groter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6M7.5 10h5M10 7.5v5"/></svg></button></div></div><label class="f">Tekst eronder<input type="text" id="text${i}" maxlength="40" autocomplete="off"></label></section>`).join('');
 
 // Maten binnen één polaroid; bij 'side' ligt de polaroid een kwartslag gedraaid op het vel.
-const FR={mini:94,real:86},mini=()=>!one()&&FR[$('shape').value];
-// Mini-kader: verhouding 54×86 mm, beeldvenster 46×62 mm, brede rand onderaan.
-// Liggende foto rechtop: het halve vel (74×100 mm) is het kader, venster 62×46,5 mm.
-const wide=p=>mini()&&land(p)&&p.m==='whole';
-const card=p=>{if(wide(p))return{x:0,y:0,w:W/2,h:H};const h=mini()*MM,w=h*54/86;return{x:(W/2-w)/2,y:(H-h)/2,w,h}};
+// Twee foto's: elk half vel (74×100 mm) is een polaroid. Rand boven en opzij 5 mm, onder 15 mm.
+const duo=()=>!one(),square=()=>$('shape').value==='sq';
+const wide=p=>duo()&&land(p)&&p.m==='whole'; // liggende foto rechtop
 const md=p=>one()?p.m1:p.m;
-const turn=p=>(p.r+(mini()&&p.m==='side'?3:0))%4;
+const turn=p=>(p.r+(duo()&&p.m==='side'?3:0))%4;
 const land=p=>p.img&&(p.r%2?p.img.height>p.img.width:p.img.width>p.img.height);
 // Eén grote foto: het hele vel is de polaroid, venster 3:4 (staand) of 4:3 (liggend).
 const best=()=>'fill'; // het venster houdt altijd dezelfde maat
 const hint=()=>{const p=P[0],l=$('lay').value;$('msg').textContent=one()&&p.img&&land(p)!==(l==='B')?(land(p)?'Dit is een liggende foto. Kies de liggende indeling om hem helemaal te zien.':'Dit is een staande foto. Kies de staande indeling om hem helemaal te zien.'):''};
 const mm=(x,y,w,h)=>({x:x*MM,y:y*MM,w:w*MM,h:h*MM,pw:W,ph:H});
-const area=p=>{const m=6*MM,l=$('lay').value;
+const area=p=>{const l=$('lay').value;
   if(l==='P')return mm(7,12,86,114.7);if(l==='B')return mm(8,6,132,82);
-  if(mini()){const c=card(p),k=c.h/86;if(wide(p))return{x:6*MM,y:(H-mini()*MM)/2+7.7*mini()/86*MM,w:62*MM,h:46.5*MM,pw:W/2,ph:(H+mini()*MM)/2+3*MM,low:(H-mini()*MM)/2+69.7*mini()/86*MM};return{x:c.x+4*k,y:c.y+7.7*k,w:46*k,h:62*k,pw:W/2,ph:c.y+c.h+3*MM}}
-  if(p.img&&p.m==='side')return{x:m,y:m,w:H-2*m,h:52*MM,pw:H,ph:W/2};
-  const w=W/2-2*m;return{x:m,y:8*MM,w,h:$('shape').value==='tall'?72*MM:w,pw:W/2,ph:H}};
+  const h=square()?64:80;return{x:5*MM,y:5*MM,w:64*MM,h:(wide(p)?48:h)*MM,pw:W/2,ph:H,low:(5+h)*MM}};
 // Elke keuzelijst krijgt plaatjes; de verborgen lijst bewaart de gekozen waarde.
 const pic=(x,y,w,h,a,b,c,d,o={})=>{const[sk,hi,su,pa]=[o.sk||'#93cdec',o.hi||'#1c4a5e',o.su||'#ffd23f',o.pa||'#fff'];
   return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${pa}" stroke="${o.st||'#0e2a38'}" stroke-width="1.5"/><g transform="translate(${a} ${b})${o.t||''}"><rect width="${c}" height="${d}" fill="${sk}"/><circle cx="${c*.72}" cy="${d*.28}" r="${Math.min(c,d)*.12}" fill="${su}"/><path d="M0 ${d}L${c*.32} ${d*.5} ${c*.54} ${d*.78} ${c*.7} ${d*.6} ${c} ${d}z" fill="${hi}"/></g>`};
 const paperPic=(pa,st)=>pic(12,2,40,56,16,7,32,36,{pa,st}),font=(n,z)=>`<text x="32" y="40" text-anchor="middle" font-size="${z}" fill="currentColor" style="font-family:'${n}',cursive">Abc</text>`;
 const ART={
  mode:{fill:['Vullen',pic(12,2,40,56,16,7,32,40)],whole:['Hele foto',pic(12,2,40,56,15,12,34,25)],side:['Op zijn kant',pic(12,2,40,56,16,47,40,32,{t:' rotate(-90)'})]},
- shape:{mini:['Groot',pic(13,1,38,58,17,6,30,40)],real:['Klein',pic(18,9,28,43,21,13,22,30)],sq:['Vierkant',pic(9,1,46,58,13,6,38,38)],tall:['Hoog',pic(9,1,46,58,13,5,38,46)]},
+ shape:{mini:['Groot',pic(11,1,42,58,14,4,36,45)],sq:['Vierkant',pic(11,1,42,58,14,4,36,36)]},
  fx:{none:['Gewoon',pic(12,2,40,56,16,7,32,36)],retro:['Warm',pic(12,2,40,56,16,7,32,36,{sk:'#f0c48a',hi:'#8a4b32',su:'#fff0c2'})],bw:['Zwart-wit',pic(12,2,40,56,16,7,32,36,{sk:'#c9c9c9',hi:'#4a4a4a',su:'#fff'})]},
  paper:{'#ffffff':['Wit',paperPic('#fff')],'#f8f1df':['Crème',paperPic('#f3e4bd')],'#1b1b1d':['Zwart',paperPic('#1b1b1d','#8a9aa3')],'#f9cfd6':['Roze',paperPic('#f7b3bf')],'#cfe6f3':['Blauw',paperPic('#a9d4ec')]},
- font:{'Caveat':['Pen',font('Caveat',36)],'Permanent Marker':['Stift',font('Permanent Marker',26)],'Special Elite':['Typen',font('Special Elite',26)]},
- cut:{1:['Kniplijn',pic(4,8,24,40,7,12,18,24)+pic(36,8,24,40,39,12,18,24)+'<path d="M32 2V58" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/>'],0:['Geen lijn',pic(4,8,24,40,7,12,18,24)+pic(36,8,24,40,39,12,18,24)]}};
-const lists=['mode0','mode1','shape','fx','paper','font','cut'];
+ font:{'Caveat':['Pen',font('Caveat',36)],'Permanent Marker':['Stift',font('Permanent Marker',26)],'Special Elite':['Typen',font('Special Elite',26)]}};
+const lists=['mode0','mode1','shape','fx','paper','font'];
 lists.forEach(id=>{const e=$(id),art=ART[id.replace(/\d/,'')],ks=[...e.options].map(o=>o.value),d=document.createElement('div');
   d.className='tiles n'+ks.length;d.id='t-'+id;d.setAttribute('role','group');d.setAttribute('aria-label',e.previousElementSibling.textContent);
   d.innerHTML=ks.map(k=>`<button type="button" data-v="${k}"><svg viewBox="0 0 64 60" aria-hidden="true">${art[k][1]}</svg>${art[k][0]}</button>`).join('');e.after(d);
   d.onclick=x=>{const b=x.target.closest('button');if(b&&e.value!==b.dataset.v){e.value=b.dataset.v;e.onchange({target:e})}}});
 const light=()=>lists.forEach(id=>{const e=$(id);$('t-'+id).querySelectorAll('button').forEach((b,n)=>{b.setAttribute('aria-pressed',!e.disabled&&b.dataset.v===e.value);b.disabled=e.disabled;b.hidden=e.options[n].hidden})});
-const box=(p,a)=>{if(!p.img||md(p)==='fill')return a;const q=turn(p)%2,iw=q?p.img.height:p.img.width,ih=q?p.img.width:p.img.height,k=Math.min(a.w/iw,a.h/ih),w=iw*k,h=ih*k;if(mini()&&w>a.w*.95&&h>a.h*.95)return a;
+const box=(p,a)=>{if(!p.img||md(p)==='fill')return a;const q=turn(p)%2,iw=q?p.img.height:p.img.width,ih=q?p.img.width:p.img.height,k=Math.min(a.w/iw,a.h/ih),w=iw*k,h=ih*k;if(duo()&&w>a.w*.93&&h>a.h*.93)return a;
   return{x:a.x+(a.w-w)/2,y:a.y+(a.h-h)/2,w,h}};
 const fit=(p,b)=>{const q=turn(p)%2,iw=q?p.img.height:p.img.width,ih=q?p.img.width:p.img.height,s=Math.max(b.w/iw,b.h/ih)*p.z;
   return{s,mx:(iw*s-b.w)/2,my:(ih*s-b.h)/2}};
@@ -160,10 +154,9 @@ const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
 
 function paint(c,final){
   const g=c.getContext('2d'),paper=$('paper').value,dark=paper==='#1b1b1d',fx=$('fx').value;
-  g.fillStyle=mini()?'#fff':paper;g.fillRect(0,0,W,H);
-  if(mini())P.forEach((q,i)=>{const c=card(q),x=c.x+i*W/2,y=c.y,n=wide(q)?0:1.2*MM;g.beginPath();[[n,0],[c.w-n,0],[c.w,n],[c.w,c.h-n],[c.w-n,c.h],[n,c.h],[0,c.h-n],[0,n]].forEach(q=>g.lineTo(x+q[0],y+q[1]));g.closePath();g.fillStyle=paper;g.fill();if($('cut').value==='1'&&!wide(q)){g.strokeStyle='#00000050';g.lineWidth=2;g.stroke()}});
+  g.fillStyle=paper;g.fillRect(0,0,W,H);
   shown().forEach((p,i)=>{
-    const a=area(p),b=box(p,a),side=p.img&&p.m==='side'&&!mini()&&!one();g.save();g.translate(i*W/2,side?H:0);if(side)g.rotate(-Math.PI/2);
+    const a=area(p),b=box(p,a);g.save();g.translate(i*W/2,0);
     const cx=b.x+b.w/2,cy=b.y+b.h/2;
     g.save();g.beginPath();g.rect(b.x,b.y,b.w,b.h);g.clip();
     if(p.img){
@@ -183,14 +176,15 @@ function paint(c,final){
     g.restore();
     if(p.img){g.strokeStyle='#0000001f';g.lineWidth=2;g.strokeRect(b.x,b.y,b.w,b.h)}
     if(p.t){
-      let s=$('font').value==='Caveat'?(side?100:118):(side?66:78);if(one())s*=$('lay').value==='P'?1.35:.9;const base=.3*s*(one()?($('lay').value==='P'?1.35:.9):1),fam=`"${$('font').value}",cursive`,wt=$('font').value==='Caveat'?600:400;
+      let s=$('font').value==='Caveat'?118:78;if(one())s*=$('lay').value==='P'?1.35:.9;const base=.3*s*(one()?($('lay').value==='P'?1.35:.9):1),fam=`"${$('font').value}",cursive`,wt=$('font').value==='Caveat'?600:400;
       g.fillStyle=dark?'#fff':'#23252b';g.textAlign='center';g.textBaseline='alphabetic';
       do{g.font=`${wt} ${s}px ${fam}`;s-=3}while(s>24&&g.measureText(p.t).width>a.w);
       g.fillText(p.t,a.pw/2,((a.low||a.y+a.h)+a.ph-3*MM)/2+base);g.textBaseline='alphabetic';
     }
     g.restore();
   });
-  if($('cut').value==='1'&&!one()&&(!mini()||P.some(wide))){g.strokeStyle=dark?'#ffffff70':'#00000045';g.lineWidth=2;g.setLineDash([14,14]);g.beginPath();g.moveTo(W/2,0);g.lineTo(W/2,H);g.stroke();g.setLineDash([])}
+  // Alleen een dunne kniplijn midden op het vel, bij twee foto's
+  if(!one()){g.strokeStyle=dark?'#8a8a8a':'#c4c4c4';g.lineWidth=1;g.setLineDash([14,14]);g.beginPath();g.moveTo(W/2+.5,0);g.lineTo(W/2+.5,H);g.stroke();g.setLineDash([])}
 }
 let tab=0;
 const tabs=()=>{if(one()&&tab===1)tab=0;[0,1,2].forEach(i=>{$('sec'+i).hidden=i!==tab;$('tab'+i).setAttribute('aria-pressed',i===tab)});$('tab1').hidden=one();$('tn').textContent=one()?'Foto':'Links'};
@@ -198,14 +192,14 @@ function draw(){tabs();
   document.querySelectorAll('.lay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('lay').value));
   const o=one(),port=$('lay').value==='P';W=port?SHORT:LONG;H=port?LONG:SHORT;
   if(cv.width!==W){cv.width=W;cv.height=H}cv.classList.toggle('port',port);
-  $('kader').hidden=$('knip').hidden=o;$('h0').textContent=o?'Foto':'Linkerfoto';
+  $('kader').hidden=o;$('h0').textContent=o?'Foto':'Linkerfoto';
   $('swapT').textContent=o?'Andere foto':'Wissel';$('swap').hidden=o&&!P[1].img;
   document.querySelectorAll('option[value=side]').forEach(e=>e.hidden=e.disabled=o);
   document.querySelectorAll('option[value=whole]').forEach(e=>e.textContent=o?'Hele foto':'Hele foto, rechtop');
-  $('how').textContent=(downloads?'Tik op Bewaar of print':'Houd de afbeelding ingedrukt')+' en kies ‘Bewaar afbeelding’ of ‘Druk af’. Print op ansichtkaartformaat'+(o?'.':' en knip langs de lijnen.');
+  $('how').textContent=(downloads?'Tik op Bewaar of print':'Houd de afbeelding ingedrukt')+' en kies ‘Bewaar afbeelding’ of ‘Druk af’. Print op ansichtkaartformaat'+(o?'.':' en knip het vel in het midden door.');
   paint(cv,false);cv.classList.toggle('full',shown().every(p=>p.img));
   P.forEach((p,i)=>{$('pl'+i).textContent=p.img?'Andere foto':'Kies foto';$('zoom'+i).value=p.z;$('mode'+i).value=md(p);$('mode'+i).disabled=$('zoom'+i).disabled=$('less'+i).disabled=$('more'+i).disabled=$('rot'+i).disabled=$('del'+i).disabled=!p.img;if($('text'+i).value!==p.t)$('text'+i).value=p.t});light()}
-function store(){clearTimeout(timer);timer=0;try{localStorage.setItem(KEY,JSON.stringify({v:7,s:styles.map(k=>$(k).value)}))}catch(e){}}
+function store(){clearTimeout(timer);timer=0;try{localStorage.setItem(KEY,JSON.stringify({v:8,s:styles.map(k=>$(k).value)}))}catch(e){}}
 function keep(){clearTimeout(timer);timer=setTimeout(store,300)}
 addEventListener('pagehide',()=>{if(timer)store()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)store()});
@@ -251,7 +245,7 @@ cv.onpointermove=e=>{
   if(!pts.has(e.pointerId))return;const a=at(e),o=pts.get(e.pointerId),p=P[act];
   if(!moved&&Math.hypot(a.x-o.x,a.y-o.y)<14)return;moved=true;pts.set(e.pointerId,a);if(!p.img)return;
   if(pts.size===2){const d=gap(),z=Math.max(1,Math.min(4,p.z*d/(dist||d)));p.x*=z/p.z;p.y*=z/p.z;p.z=z;dist=d}
-  else if(pts.size===1){const dx=a.x-o.x,dy=a.y-o.y;if(p.m==='side'&&!mini()&&!one()){p.x-=dy;p.y+=dx}else{p.x+=dx;p.y+=dy}}
+  else if(pts.size===1){const dx=a.x-o.x,dy=a.y-o.y;p.x+=dx;p.y+=dy}
   change()};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId)};
 cv.onclick=()=>{if(!moved&&act>=0&&!P[act].img)$('file'+act).click()};
@@ -275,7 +269,7 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 draw();
 (async()=>{
   // Alleen de stijl wordt onthouden; foto's en tekst nooit. store() wist ook wat oudere versies bewaarden.
-  try{const o=JSON.parse(localStorage.getItem(KEY));if(o){o.s.forEach((v,i)=>{const e=$(styles[i]),w=v==='L'?'B':v;if([...e.options].some(x=>x.value===w))e.value=w});store()}}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(KEY));if(o){if(!(o.v>=8))o.s.splice(4,1);o.s.forEach((v,i)=>{const e=$(styles[i]),w=v==='L'?'B':v;if([...e.options].some(x=>x.value===w))e.value=w});store()}}catch(e){}
   draw();
   try{await Promise.all(['600 60px Caveat','60px "Permanent Marker"','60px "Special Elite"','600 60px Fredoka'].map(f=>document.fonts.load(f)))}catch(e){}
   draw();
