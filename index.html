@@ -128,7 +128,7 @@ const best=()=>'fill'; // het venster houdt altijd dezelfde maat
 const hint=()=>{const p=P[0],l=$('lay').value;$('msg').textContent=one()&&p.img&&land(p)!==(l==='B')?(land(p)?'Dit is een liggende foto. Kies de liggende indeling om hem helemaal te zien.':'Dit is een staande foto. Kies de staande indeling om hem helemaal te zien.'):''};
 const mm=(x,y,w,h)=>({x:x*MM,y:y*MM,w:w*MM,h:h*MM,pw:W,ph:H});
 const area=p=>{const l=$('lay').value;
-  if(l==='P')return mm(7,12,86,114.7);if(l==='B')return mm(8,6,132,82);
+  if(l==='P')return mm(5,5,90,125);if(l==='B')return mm(5,5,138,83);
   const h=square()?64:80;return{x:5*MM,y:5*MM,w:64*MM,h:(wide(p)?48:h)*MM,pw:W/2,ph:H,low:(5+h)*MM}};
 // Elke keuzelijst krijgt plaatjes; de verborgen lijst bewaart de gekozen waarde.
 const pic=(x,y,w,h,a,b,c,d,o={})=>{const[sk,hi,su,pa]=[o.sk||'#93cdec',o.hi||'#1c4a5e',o.su||'#ffd23f',o.pa||'#fff'];
@@ -152,9 +152,13 @@ const fit=(p,b)=>{const q=turn(p)%2,iw=q?p.img.height:p.img.width,ih=q?p.img.wid
   return{s,mx:(iw*s-b.w)/2,my:(ih*s-b.h)/2}};
 const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
 
+// Randloos printen op de SELPHY vergroot het vel 7,4% (gemeten op een echte afdruk) en snijdt de buitenrand af.
+// Het printbestand krimpt daarom evenveel naar het midden; het voorbeeld toont wat er uit de printer komt.
+const OVER=1.074;
 function paint(c,final){
   const g=c.getContext('2d'),paper=$('paper').value,dark=paper==='#1b1b1d',fx=$('fx').value;
-  g.fillStyle=paper;g.fillRect(0,0,W,H);
+  g.fillStyle=paper;g.fillRect(0,0,W,H);g.save();
+  if(final){g.translate(W/2,H/2);g.scale(1/OVER,1/OVER);g.translate(-W/2,-H/2)}
   shown().forEach((p,i)=>{
     const a=area(p),b=box(p,a);g.save();g.translate(i*W/2,0);
     const cx=b.x+b.w/2,cy=b.y+b.h/2;
@@ -183,6 +187,7 @@ function paint(c,final){
     }
     g.restore();
   });
+  g.restore();
   // Alleen een dunne kniplijn midden op het vel, bij twee foto's
   if(!one()){g.strokeStyle=dark?'#8a8a8a':'#c4c4c4';g.lineWidth=1;g.setLineDash([14,14]);g.beginPath();g.moveTo(W/2+.5,0);g.lineTo(W/2+.5,H);g.stroke();g.setLineDash([])}
 }
@@ -196,7 +201,7 @@ function draw(){tabs();
   $('swapT').textContent=o?'Andere foto':'Wissel';$('swap').hidden=o&&!P[1].img;
   document.querySelectorAll('option[value=side]').forEach(e=>e.hidden=e.disabled=o);
   document.querySelectorAll('option[value=whole]').forEach(e=>e.textContent=o?'Hele foto':'Hele foto, rechtop');
-  $('how').textContent=(downloads?'Tik op Bewaar of print':'Houd de afbeelding ingedrukt')+' en kies ‘Bewaar afbeelding’ of ‘Druk af’. Print op ansichtkaartformaat'+(o?'.':' en knip het vel in het midden door.');
+  $('how').textContent=(downloads?'Tik op Bewaar of print':'Houd de afbeelding ingedrukt')+' en kies ‘Bewaar afbeelding’ of ‘Druk af’. Print op ansichtkaartformaat'+(o?'.':' en knip het vel in het midden door.')+' De extra witte rand om het vel valt bij randloos printen weg.';
   paint(cv,false);cv.classList.toggle('full',shown().every(p=>p.img));
   P.forEach((p,i)=>{$('pl'+i).textContent=p.img?'Andere foto':'Kies foto';$('zoom'+i).value=p.z;$('mode'+i).value=md(p);$('mode'+i).disabled=$('zoom'+i).disabled=$('less'+i).disabled=$('more'+i).disabled=$('rot'+i).disabled=$('del'+i).disabled=!p.img;if($('text'+i).value!==p.t)$('text'+i).value=p.t});light()}
 function store(){clearTimeout(timer);timer=0;try{localStorage.setItem(KEY,JSON.stringify({v:8,s:styles.map(k=>$(k).value)}))}catch(e){}}
